@@ -23,7 +23,7 @@ variable "image_tag" {
 variable "db_name" {
   description = "Banco do serviço cliente."
   type        = string
-  default     = "mecanica_cliente"
+  default     = "mecanica_cadastro"
 }
 
 variable "db_username" {

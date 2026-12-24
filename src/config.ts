@@ -43,7 +43,7 @@ export async function carregarConfig(env: NodeJS.ProcessEnv = process.env): Prom
     db: {
       host: dbSecret.host ?? obrigatoria(env, "DB_HOST"),
       port: Number(dbSecret.port ?? env.DB_PORT ?? 5432),
-      database: dbSecret.dbname ?? env.DB_NAME ?? "mecanica_cliente",
+      database: dbSecret.dbname ?? env.DB_NAME ?? "mecanica_cadastro",
       user: dbSecret.username ?? obrigatoria(env, "DB_USER"),
       password: dbSecret.password ?? obrigatoria(env, "DB_PASSWORD"),
       ssl: (env.DB_SSL ?? "false") === "true",
