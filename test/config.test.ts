@@ -13,7 +13,7 @@ describe("config", () => {
   it("deve carregar da env com defaults", async () => {
     const config = await carregarConfig(BASE);
 
-    expect(config.db).toMatchObject({ host: "localhost", port: 5432, database: "mecanica_cliente", ssl: false });
+    expect(config.db).toMatchObject({ host: "localhost", port: 5432, database: "mecanica_cadastro", ssl: false });
     expect(config.jwtExpirationSeconds).toBe(3600);
   });
 

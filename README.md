@@ -3,7 +3,7 @@
 Function serverless de autenticação por CPF da Oficina Mecânica. Valida o CPF, consulta a existência e o status do cliente
 na base e devolve um JWT para consumir as APIs protegidas (por exemplo, `GET /atendimento/cliente/minhas`).
 
-**APIs:** [collection Postman](https://github.com/FIAP-Mechanics/fiap-mecanica/blob/main/postman/mecanica-completa.postman_collection.json) · [OpenAPI da Lambda](openapi.yaml).
+**APIs:** [collection Postman](https://github.com/FIAP-Mechanics/fiap-mecanica-k8s-infra/blob/main/postman/mecanica.postman_collection.json) · [OpenAPI da Lambda](openapi.yaml).
 
 ## Tecnologias
 Node.js 22 e TypeScript, `pg`, `jose` (JWT HS256), esbuild, vitest, imagem de AWS Lambda (`public.ecr.aws/lambda/nodejs:22`),
@@ -62,7 +62,7 @@ sequenceDiagram
 
 ## Execução local
 O banco precisa ter a view e o usuário `auth_cpf_ro` (`k8s/addons/auth-cpf/base/auth-cpf-view.sql` no repositório da
-aplicação). Com a stack do repositório da aplicação:
+aplicação). Com a stack do repositório `fiap-mecanica-k8s-infra`:
 
 ```bash
 docker compose -f compose.app.yaml up -d --build
@@ -99,7 +99,7 @@ Testes: `npm ci && npm run typecheck && npm test` (cobertura mínima de 80%).
 ### Ordem de provisionamento
 Os repositórios se ligam por state remoto no S3, então a ordem importa: `fiap-mecanica-k8s-infra` → `fiap-mecanica-infra-dbs` →
 **`fiap-mecanica-lambda`** → `fiap-mecanica` (aplicação). Este repositório lê `infra-k8s` e `infra-db`; para destruir, siga a ordem
-inversa. O Kong (repositório da aplicação) invoca a função `mecanica-auth-cpf-<ambiente>`.
+inversa. O Kong (repositório `fiap-mecanica-k8s-infra`) invoca a função `mecanica-auth-cpf-<ambiente>`.
 
 ### Branches e proteção
 `homologacao` publica em homologação e `main` em produção (Environment `producao` com aprovação). `main` é protegida: sem commit direto
